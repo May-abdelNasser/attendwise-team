@@ -1,0 +1,11 @@
+@attendwise_HostAddress = http://localhost:5150
+
+GET {{attendwise_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{attendwise_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
