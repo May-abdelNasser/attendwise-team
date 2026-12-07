@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><div style="display:flex;justify-content:space-between;align-items:center"><div><h1>Calendar</h1><p class="mu">Task deadlines · <%= page.monthLabel %></p></div><div style="display:flex;gap:8px">
+<form action="/student/calendar" method="get" style="display:contents"><input type="hidden" name="month" value="<%= page.prevMonth %>"><button class="btn o" type="submit" aria-label="Previous month">‹</button></form>
+<form action="/student/calendar" method="get" style="display:contents"><input type="hidden" name="month" value="<%= page.todayMonth %>"><button class="btn o" type="submit">Today</button></form>
+<form action="/student/calendar" method="get" style="display:contents"><input type="hidden" name="month" value="<%= page.nextMonth %>"><button class="btn o" type="submit" aria-label="Next month">›</button></form></div></div>
+<div class="card tb"><div class="cal"><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div><div class="h">Sat</div>
+<% page.cells.forEach(function (c) { %><% if (c.blank) { %><div></div><% } else { %><div><% if (c.isToday) { %><b class="td" style="padding:2px 6px;border-radius:6px;display:inline-block"><%= c.day %></b><% } else { %><b><%= c.day %></b><% } %><% c.events.forEach(function (e) { %><a class="e" href="<%= e.href %>" title="<%= e.title %>" style="background:<%= e.bg %>;color:<%= e.color %>"><%= e.label %></a><% }) %></div><% } %><% }) %></div></div></div>
+<%- include('partials/shell-end') %>

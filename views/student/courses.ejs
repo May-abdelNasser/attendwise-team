@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><h1>My Courses</h1><p class="mu"><%= page.subtitle %></p>
+<div class="grid3"><% page.courses.forEach(function (c) { %><div class="card" data-href="<%= c.href %>" tabindex="0"><span class="tg"><%= c.code %></span><h3><%= c.name %></h3><p class="mu"><%= c.doctor %></p><p class="mu">TA: <%= c.ta %></p><div class="pb"><i style="width:<%= c.percent %>%"></i></div><p class="mu" style="margin-top:6px;font-size:12px"><%= c.percent %>% of tasks submitted</p><div class="m"><b><%= c.openCount %></b> open <%= c.openCount === 1 ? 'task' : 'tasks' %> · Next due <%= c.nextDue %></div></div>
+<% }) %></div></div>
+<%- include('partials/shell-end') %>

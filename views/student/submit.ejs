@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<% var t = page.task; var r = page.rules; %>
+<div class="ct"><a href="<%= t.href %>" class="bk">← Back to task</a><h1 style="margin-top:12px">Submit Assignment</h1><p class="mu"><%= t.title %> · <%= t.courseName %> · Due <%= t.deadlineShort %></p>
+<div class="cols" style="margin-top:24px"><div class="card"><form id="submitForm" action="<%= t.submitHref %>" method="post" enctype="multipart/form-data" data-max-bytes="<%= r.maxBytes %>" data-max-mb="<%= r.maxSizeMB %>" data-allowed="<%= r.allowed.join(',') %>" data-allowed-label="<%= r.allowedLabel %>" novalidate>
+<div class="dz" id="dropzone" tabindex="0" role="button" aria-label="Choose a file to upload"><b>Drag and drop your file here</b>or <span style="color:#1D4ED8;font-weight:600">browse files</span><br><span style="font-size:12px;color:#6B7280"><%= r.allowedLabel %> · up to <%= r.maxSizeMB %> MB</span></div>
+<input type="file" id="fileInput" name="file" accept="<%= r.allowed.map(function (e) { return '.' + e; }).join(',') %>" hidden>
+<p class="err" id="fileError" role="alert" hidden></p>
+<div class="ch" style="margin-top:24px"><h2>Selected file</h2></div>
+<div class="row" style="border-top:0" id="noFile"><div class="f mu">No file selected yet</div></div>
+<div class="row" style="border-top:0" id="selectedFile" hidden><div class="f"><span id="selectedName"></span><small id="selectedMeta"></small></div><a href="#" class="lk" id="removeFile">Remove</a></div>
+<% if (t.submission) { %><div class="ch" style="margin-top:16px"><h2>Current submission</h2></div><div class="row" style="border-top:0"><div class="f"><%= t.submission.fileName %><small><%= t.submission.sizeLabel %> · Submitted <%= t.submission.submittedShort %></small></div><a href="<%= t.submission.downloadHref %>" class="lk">Download</a></div><% } %>
+<label for="comment" style="display:block;margin-top:16px">Comment (optional)</label><textarea class="in" id="comment" name="comment" rows="3" maxlength="<%= r.maxComment %>" placeholder="Add a note for your TA"></textarea>
+<div style="display:flex;gap:12px;margin-top:24px"><button class="btn" type="submit" id="submitBtn">Submit</button><button class="btn o" type="button" data-href="<%= t.href %>">Cancel</button></div></form></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="ch"><h2>Submission status</h2></div><div class="kv"><span>Status</span><span class="b <%= t.badge %>"><%= t.statusLabel %></span></div><div class="kv"><span>Deadline</span><%= t.deadlineShort %></div><div class="kv"><span>Time left</span><%= t.timeLeftShort %></div></div>
+<div class="card" style="background:#EFF4FF;border-color:#EFF4FF"><p class="mu" style="color:#1D4ED8">You can replace your file anytime before the deadline. After that, the submission closes automatically.</p></div></div></div></div>
+<%- include('partials/shell-end') %>
