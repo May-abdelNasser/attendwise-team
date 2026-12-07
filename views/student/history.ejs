@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<% var cols = 'grid-template-columns:2.2fr 1.4fr 1.5fr 1.6fr 100px'; %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><h1>Submission History</h1><p class="mu">Your previous submissions stay available to view.</p>
+<div class="chips"><% page.chips.forEach(function (c) { %><a href="<%= c.href %>" class="<%= c.on ? 'on' : '' %>"><%= c.label %></a><% }) %></div>
+<div class="card tb"><div class="tr th" style="<%= cols %>"><div>Task</div><div>Course</div><div>Submitted at</div><div>Status</div><div></div></div>
+<% if (!page.items.length) { %><div class="tr" style="grid-template-columns:1fr"><div class="mu">No submissions to show.</div></div><% } %>
+<% page.items.forEach(function (t) { %><div class="tr" style="<%= cols %>" data-href="<%= t.href %>"><div><%= t.title %><small><%= t.submission ? t.submission.fileName + ' · ' + t.submission.sizeLabel : 'No file submitted' %></small></div><div><%= t.courseName %></div><div><%= t.submission ? t.submission.submittedShort : '—' %></div><div><span class="b <%= t.badge %>"><%= t.statusLabel %></span></div><div><a href="<%= t.href %>" class="lk">View</a></div></div>
+<% }) %></div></div>
+<%- include('partials/shell-end') %>

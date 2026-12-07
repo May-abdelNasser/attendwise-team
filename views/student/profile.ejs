@@ -1,0 +1,11 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<% var s = page.student; %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><h1>Profile</h1><p class="mu">Your account information.</p>
+<div class="card" style="display:flex;gap:20px;align-items:center;margin-top:24px"><div class="big"><%= s.initials %></div><div style="flex:1"><b style="font-size:18px"><%= s.name %></b><p class="mu">Student · <%= s.faculty %> · Year <%= s.year %></p></div><button class="btn o" type="button" data-toast="Your profile details are managed by the university administration. Contact IT support to change them.">Edit profile</button></div>
+<div class="cols e" style="margin-top:16px"><div class="card"><div class="ch"><h2>Personal information</h2></div><div class="kv kv-lg"><span>Full name</span><%= s.name %></div><div class="kv kv-lg"><span>Email</span><%= s.email %></div><div class="kv kv-lg"><span>Student ID</span><%= s.studentCode %></div><div class="kv kv-lg"><span>Faculty</span><%= s.faculty %></div><div class="kv kv-lg"><span>Section</span><%= s.section %></div></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="ch"><h2>Reminder settings</h2></div>
+<% page.settings.forEach(function (o) { %><div class="row"><div class="f"><%= o.label %><small><%= o.help %></small></div><div class="tg2 <%= o.on ? '' : 'off' %>" role="switch" tabindex="0" aria-checked="<%= o.on %>" aria-label="<%= o.label %>" data-setting="<%= o.key %>"><i></i></div></div>
+<% }) %></div>
+<div class="card"><div class="ch"><h2>Security</h2></div><div class="row" style="border-top:0"><div class="f">Password<small>Last changed <%= page.passwordChanged %></small></div><% if (typeof changePasswordUrl !== 'undefined' && changePasswordUrl) { %><button class="btn o" type="button" data-href="<%= changePasswordUrl %>">Change password</button><% } else { %><button class="btn o" type="button" data-toast="Password changes are handled by the shared sign-in module and are not connected to this page yet.">Change password</button><% } %></div></div></div></div></div>
+<%- include('partials/shell-end') %>

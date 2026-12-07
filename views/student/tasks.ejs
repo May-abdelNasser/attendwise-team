@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><h1>Tasks</h1><p class="mu"><%= page.query ? 'Results for “' + page.query + '”.' : 'All tasks across your courses.' %></p>
+<div class="chips"><% page.chips.forEach(function (c) { %><a href="<%= c.href %>" class="<%= c.on ? 'on' : '' %>"><%= c.label %></a><% }) %></div>
+<div class="card tb"><div class="tr th"><div>Task</div><div>Course</div><div>Deadline</div><div>Status</div><div></div></div>
+<% if (!page.items.length) { %><div class="tr" style="grid-template-columns:1fr"><div class="mu">No tasks match your filter.</div></div><% } %>
+<% page.items.forEach(function (t) { %><div class="tr" data-href="<%= t.href %>"><div><%= t.title %><small><%= t.kind %></small></div><div><%= t.courseName %></div><div><%= t.deadlineShort %></div><div><span class="b <%= t.badge %>"><%= t.statusLabel %></span></div><a href="<%= t.href %>" class="lk"><%= t.actionLabel %></a></div>
+<% }) %></div></div>
+<%- include('partials/shell-end') %>

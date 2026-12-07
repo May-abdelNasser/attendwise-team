@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><div style="display:flex;justify-content:space-between;align-items:center"><div><h1>Notifications</h1><p class="mu">Reminders and updates about your tasks.</p></div><form action="/student/notifications/read-all" method="post" style="display:contents"><button class="btn o" type="submit"<%= page.unread ? '' : ' disabled' %>>Mark all as read</button></form></div>
+<div class="chips"><% page.chips.forEach(function (c) { %><a href="<%= c.href %>" class="<%= c.on ? 'on' : '' %>"><%= c.label %></a><% }) %></div>
+<div class="card tb">
+<% if (!page.items.length) { %><div class="nt"><div class="f mu">You have no notifications here.</div></div><% } %>
+<% page.items.forEach(function (n) { %><div class="nt" data-href="<%= n.href %>" tabindex="0"><span class="dot <%= n.unread ? '' : 'r' %>"></span><div class="f"><b style="font-weight:<%= n.unread ? 600 : 500 %>"><%= n.title %></b><small><%= n.subtitle %></small></div><span class="mu" style="font-size:12px"><%= n.when %></span></div>
+<% }) %></div></div>
+<%- include('partials/shell-end') %>
