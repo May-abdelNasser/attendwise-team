@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<% var t = page.task; %>
+<div class="ct"><a href="/student/tasks" class="bk">← Back to Tasks</a><div style="margin-top:12px"><span class="tg"><%= t.courseName.toUpperCase() %> · <%= t.courseCode %></span></div><div style="display:flex;align-items:center;gap:12px"><h1><%= t.title %></h1><span class="b <%= t.badge %>"><%= t.statusLabel %></span></div><p class="mu"><%= page.dueLine %></p>
+<div class="cols" style="margin-top:24px"><div class="card"><div class="ch"><h2>Description</h2></div><p style="font-size:14px;line-height:1.7;color:#374151;margin:0"><%= t.description %></p>
+<div class="ch" style="margin-top:28px"><h2>Attachments</h2></div>
+<% if (!t.attachments.length) { %><p class="mu">No attachments for this task.</p><% } %>
+<% t.attachments.forEach(function (a) { %><div class="row"><div class="f"><%= a.name %><small><%= a.meta %></small></div><a href="<%= a.href %>" class="lk">Download</a></div>
+<% }) %>
+<% if (page.primaryAction) { %><p style="margin:24px 0 0"><a href="<%= page.primaryAction.href %>" class="btn" style="display:inline-block;text-decoration:none"><%= page.primaryAction.label %></a></p>
+<% } else { %><p class="mu" style="margin-top:24px">This task is closed. Submissions are no longer accepted.</p><% } %></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="ch"><h2>Task info</h2></div><div class="kv"><span>Course</span><%= t.courseName %></div><div class="kv"><span>Section</span><%= t.section %></div><div class="kv"><span>Assigned by</span><%= t.createdBy %></div><div class="kv"><span>Posted</span><%= t.postedLong %></div><div class="kv"><span>Deadline</span><%= t.deadlineShort %></div></div>
+<div class="card"><div class="ch"><h2>Your submission</h2></div>
+<% if (t.submission) { %><div class="row" style="border-top:0"><div class="f"><%= t.submission.fileName %><small><%= t.submission.sizeLabel %> · Submitted <%= t.submission.submittedShort %></small></div><a href="<%= t.submission.downloadHref %>" class="lk">Download</a></div>
+<% if (t.submission.comment) { %><p class="mu" style="margin-top:8px">Your comment: <%= t.submission.comment %></p><% } %>
+<% if (t.isOpen) { %><p class="mu" style="margin-top:8px">You can replace your file until the deadline.</p><% } %>
+<% } else if (t.isOpen) { %><p class="mu">No file uploaded yet. You can upload or replace a file until the deadline.</p>
+<% } else { %><p class="mu">No file was submitted before the deadline.</p><% } %></div></div></div></div>
+<%- include('partials/shell-end') %>

@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg">UNIVERSITY PORTAL</span><h1>Welcome back, <%= page.firstName %></h1><p class="mu"><%= page.dueThisWeekText %></p>
+<div class="stats"><% page.stats.forEach(function (s) { %><div class="card"><span><%= s.label %></span><b><%= s.value %></b></div><% }) %></div>
+<div class="cols"><div class="card"><div class="ch"><h2>Upcoming deadlines</h2><a href="/student/tasks">View all tasks</a></div>
+<% if (!page.upcoming.length) { %><div class="row"><div class="f mu">No upcoming deadlines.</div></div><% } %>
+<% page.upcoming.forEach(function (r) { %><div class="row" data-href="<%= r.href %>" tabindex="0"><div class="dt"><%= r.month %><b><%= r.day %></b></div><div class="f"><%= r.title %><small><%= r.subtitle %></small></div><span class="b <%= r.badge %>"><%= r.statusLabel %></span></div>
+<% }) %></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="ch"><h2>My courses</h2><a href="/student/courses">See all</a></div>
+<% page.courses.forEach(function (c) { %><div class="row" data-href="<%= c.href %>" tabindex="0"><div class="f"><%= c.name %><small><%= c.code %> · <%= c.openLabel %></small></div></div><% }) %></div>
+<div class="card"><div class="ch"><h2>Reminders</h2></div>
+<% if (!page.reminders.length) { %><div class="row"><div class="f mu">No reminders yet.</div></div><% } %>
+<% page.reminders.forEach(function (n) { %><div class="row" data-href="<%= n.href %>" tabindex="0"><div class="f"><%= n.title %><small><%= n.subtitle %></small></div></div><% }) %></div></div></div></div>
+<%- include('partials/shell-end') %>

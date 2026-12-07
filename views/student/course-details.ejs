@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+<div class="ct"><span class="tg"><%= page.course.code %></span><h1><%= page.course.name %></h1><p class="mu"><%= page.course.doctor %> · <%= page.course.term %></p>
+<div class="cols" style="margin-top:24px"><div class="card tb" style="margin-top:0"><div class="ch" style="padding:20px 20px 12px"><h2>Course tasks</h2></div><div class="tr th"><div>Task</div><div>Course</div><div>Deadline</div><div>Status</div><div></div></div>
+<% if (!page.tasks.length) { %><div class="tr" style="grid-template-columns:1fr"><div class="mu">No tasks have been posted for this course yet.</div></div><% } %>
+<% page.tasks.forEach(function (t) { %><div class="tr" data-href="<%= t.href %>"><div><%= t.title %><small><%= t.kind %></small></div><div><%= t.courseName %></div><div><%= t.deadlineShort %></div><div><span class="b <%= t.badge %>"><%= t.statusLabel %></span></div><a href="<%= t.href %>" class="lk"><%= t.actionLabel %></a></div>
+<% }) %></div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="ch"><h2>Course info</h2></div><div class="kv"><span>Instructor</span><%= page.course.doctor %></div><div class="kv"><span>Teaching Assistant</span><%= page.course.ta %></div><div class="kv"><span>Section</span><%= page.section %></div><div class="kv"><span>Open tasks</span><%= page.openCount %></div></div>
+<div class="card"><div class="ch"><h2>Next deadline</h2></div>
+<% if (page.next) { %><div class="row" data-href="<%= page.next.href %>" tabindex="0"><div class="dt"><%= page.next.month %><b><%= page.next.day %></b></div><div class="f"><%= page.next.title %><small><%= page.next.timeLeftText %></small></div><span class="b <%= page.next.badge %>"><%= page.next.statusLabel %></span></div>
+<% } else { %><p class="mu">No upcoming deadlines for this course.</p><% } %></div></div></div></div>
+<%- include('partials/shell-end') %>
